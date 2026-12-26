@@ -9,9 +9,9 @@ export default function Sidebar({ onNavigate }) {
     <aside className="sidebar">
       <NavLink to="/" className="brand" onClick={onNavigate}>
         <span className="brand-mark">J</span>
-        <span><strong>Java</strong><small>Caderno de estudos</small></span>
+        <span><strong>Java</strong><small>Study Notebook</small></span>
       </NavLink>
-      <nav aria-label="Conteúdo do curso">
+      <nav aria-label="Course content">
         {navigation.map((section) => (
           <section className="nav-section" key={section.title}>
             <button
@@ -34,7 +34,7 @@ export default function Sidebar({ onNavigate }) {
           </section>
         ))}
       </nav>
-      <div className="sidebar-footer">Aprenda no seu ritmo</div>
+      <div className="sidebar-footer">Learn at your own pace</div>
     </aside>
   )
 }

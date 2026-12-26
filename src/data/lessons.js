@@ -1,54 +1,73 @@
-// Edite este arquivo para acrescentar, remover ou reorganizar menus e submenus.
-// Cada item com `children` vira um grupo expansível na barra lateral.
+import { annotations } from "../pages/General/annotations.js";
+
+// Edit this file to add, remove, or reorganize menus and submenus.
+// Each item with `children` becomes an expandable group in the sidebar.
 export const navigation = [
   {
-    title: 'Comece aqui',
+    title: "Start here",
     children: [
-      { title: 'Visão geral', path: '/' },
-      { title: 'Como usar este material', path: '/guia' },
+      { title: "Overview", path: "/" },
+      { title: "How to use this material", path: "/guia" },
     ],
   },
   {
-    title: 'Fundamentos de Java',
+    title: "Java Fundamentals",
     children: [
-      { title: 'Instalação e primeiro programa', path: '/fundamentos/primeiro-programa' },
-      { title: 'Variáveis e tipos', path: '/fundamentos/variaveis' },
-      { title: 'Operadores', path: '/fundamentos/operadores' },
+      {
+        title: "Installation and first program",
+        path: "/fundamentals/first-program",
+      },
+      { title: "Variables and types", path: "/fundamentals/variables" },
+      { title: "Operators", path: "/fundamentals/operadores" },
     ],
   },
   {
-    title: 'Controle de fluxo',
+    title: "Flow Control",
     children: [
-      { title: 'Condicionais', path: '/fluxo/condicionais' },
-      { title: 'Laços de repetição', path: '/fluxo/lacos' },
+      { title: "Conditionals", path: "/fluxo/condicionais" },
+      { title: "Loops", path: "/fluxo/lacos" },
     ],
   },
   {
-    title: 'Programação orientada a objetos',
+    title: "Object-oriented Programming",
     children: [
-      { title: 'Classes e objetos', path: '/poo/classes-e-objetos' },
-      { title: 'Herança e interfaces', path: '/poo/heranca-interfaces' },
+      { title: "Classes and objects", path: "/poo/classes-e-objetos" },
+      { title: "Inheritance and interfaces", path: "/poo/heranca-interfaces" },
     ],
   },
-]
+  {
+    title: "General",
+    children: [{ title: "Annotations", path: "/general/annotations" }],
+  },
+];
 
-// Conteúdo de exemplo. Para criar uma lição, adicione uma entrada com a mesma
-// chave usada no path da navegação (sem a barra inicial).
-export const lessonContent = {
-  'fundamentos/primeiro-programa': {
-    title: 'Instalação e primeiro programa',
-    description: 'Seu primeiro passo: compilar e executar uma aplicação Java simples.',
+// Example content. To create a lesson, add an entry with the same
+// key used in the navigation path (without the leading slash).
+const lessonContent = {
+  "fundamentals/first-program": {
+    title: "Installation and first program",
+    description: "Your first step: compile and run a simple Java application.",
     sections: [
-      { heading: 'Olá, Java!', text: 'Em Java, o ponto de entrada tradicional de um programa é o método main. A declaração precisa estar dentro de uma classe.' },
+      {
+        heading: "Hello, Java!",
+        text: "In Java, a program’s traditional entry point is the main method. The declaration must be inside a class.",
+      },
     ],
-    code: `public class Main {\n    public static void main(String[] args) {\n        System.out.println("Olá, mundo!");\n    }\n}`,
+    code: `public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello, world!");\n    }\n}`,
   },
-  'fundamentos/variaveis': {
-    title: 'Variáveis e tipos',
-    description: 'Use variáveis para guardar valores e tipos para descrevê-los.',
+  "fundamentals/variables": {
+    title: "Variables and types",
+    description: "Use variables to store values and types to describe them.",
     sections: [
-      { heading: 'Tipos primitivos', text: 'Java oferece tipos como int, double, boolean e char. String é uma classe usada para representar texto.' },
+      {
+        heading: "Primitive types",
+        text: "Java provides types such as int, double, boolean, and char. String is a class used to represent text.",
+      },
     ],
-    code: `int idade = 25;\ndouble altura = 1.72;\nboolean estudante = true;\nString nome = "Ana";`,
+    code: `int age = 25;\ndouble height = 1.72;\nboolean isStudent = true;\nString name = "Ana";`,
   },
-}
+};
+
+Object.assign(lessonContent, annotations);
+
+export { lessonContent };

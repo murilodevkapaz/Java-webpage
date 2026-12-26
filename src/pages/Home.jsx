@@ -3,18 +3,18 @@ import { Link } from 'react-router-dom'
 export default function Home() {
   return (
     <article className="article">
-      <div className="eyebrow">CADERNO DE ESTUDOS</div>
-      <h1>Aprenda Java, um passo de cada vez.</h1>
-      <p className="lead">Um espaço simples para organizar suas anotações, exemplos e descobertas enquanto aprende Java.</p>
-      <div className="callout"><strong>Este site é seu.</strong> Edite o menu em <code>src/data/lessons.js</code> e crie lições conforme avança.</div>
-      <h2>Por onde começar</h2>
-      <p>Comece com o primeiro programa e depois avance pelos fundamentos. Os tópicos da barra lateral podem ser reorganizados e expandidos.</p>
-      <Link className="primary-link" to="/fundamentos/primeiro-programa">Abrir primeira lição <span>→</span></Link>
-      <h2>Como adicionar uma lição</h2>
+      <div className="eyebrow">STUDY NOTEBOOK</div>
+      <h1>Learn Java one step at a time.</h1>
+      <p className="lead">A simple place to organize your notes, examples, and discoveries while learning Java.</p>
+      <div className="callout"><strong>This site is yours.</strong> Edit the menu in <code>src/data/lessons.js</code> and create lessons as you progress.</div>
+      <h2>Where to start</h2>
+      <p>Start with the first program, then move through the fundamentals. The sidebar topics can be reorganized and expanded.</p>
+      <Link className="primary-link" to="/fundamentos/primeiro-programa">Open first lesson <span>→</span></Link>
+      <h2>How to add a lesson</h2>
       <ol>
-        <li>Inclua o título e o caminho em <code>navigation</code>, no arquivo <code>src/data/lessons.js</code>.</li>
-        <li>Crie o conteúdo correspondente em <code>lessonContent</code>, usando o caminho sem a barra inicial como chave.</li>
-        <li>Para código, informe a propriedade <code>code</code>; o componente aplica o tema Dracula automaticamente.</li>
+        <li>Add the title and path to <code>navigation</code> in <code>src/data/lessons.js</code>.</li>
+        <li>Create the corresponding content in <code>lessonContent</code>, using the path without the leading slash as the key.</li>
+        <li>For code, set the <code>code</code> property; the component applies the Dracula theme automatically.</li>
       </ol>
     </article>
   )

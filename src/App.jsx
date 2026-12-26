@@ -10,16 +10,16 @@ export default function App() {
   return (
     <div className="app-shell">
       <button className="mobile-menu" type="button" onClick={() => setMenuOpen((value) => !value)} aria-expanded={menuOpen}>
-        {menuOpen ? 'Fechar menu' : 'Abrir menu'}
+        {menuOpen ? 'Close menu' : 'Open menu'}
       </button>
       <Sidebar onNavigate={() => setMenuOpen(false)} />
-      {menuOpen && <button className="scrim" aria-label="Fechar menu" onClick={() => setMenuOpen(false)} />}
+      {menuOpen && <button className="scrim" aria-label="Close menu" onClick={() => setMenuOpen(false)} />}
       <main className="main-content">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="*" element={<Lesson />} />
         </Routes>
-        <footer className="page-footer">Feito para acompanhar sua jornada com Java.</footer>
+        <footer className="page-footer">Made to follow your Java learning journey.</footer>
       </main>
     </div>
   )

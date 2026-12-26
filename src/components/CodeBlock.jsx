@@ -19,8 +19,8 @@ export default function CodeBlock({ code, language = 'java', showLineNumbers = t
     <div className="code-block">
       <div className="code-toolbar">
         <span>{language}</span>
-        <button type="button" onClick={copyCode} aria-label="Copiar código">
-          {copied ? 'Copiado!' : 'Copiar'}
+        <button type="button" onClick={copyCode} aria-label="Copy code">
+          {copied ? 'Copied!' : 'Copy'}
         </button>
       </div>
       <SyntaxHighlighter
