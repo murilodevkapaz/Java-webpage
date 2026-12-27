@@ -1,12 +1,17 @@
 export const exceptions = {
   "general/exceptions": {
     title: "Exceptions",
-    description: "Use exceptions to handle error conditions and unexpected situations in your code.",
+    description:
+      "Use exceptions to handle error conditions and unexpected situations in your code.",
     sections: [
       {
         heading: "Explanation",
         text: `In Java, exceptions are used to handle error conditions and unexpected situations that occur during the execution of a program. They allow you to separate error-handling code from regular code and provide a mechanism to propagate errors up the call stack.\n
         `,
+      },
+      {
+        heading: "Throwable Tree Explorer",
+        text: `You can explore the hierarchy of Java's Throwable classes using the [Java Throwable Tree Explorer](https://murilodevkapaz.github.io/Java-Throwable-Tree-Explorer/).`,
       },
       {
         heading: "Custom Exception",

@@ -18,6 +18,26 @@ export default function Lesson() {
     )
   }
 
+  // Converts URLs in text into links.
+  // Example: "Visit https://example.com for more information." → <a href="https://example.com">https://example.com</a>
+  const identifyAnchorAndAddTag = (text) => {
+    const urlPattern = /(https?:\/\/[^\s<]+|(?:www\.)?[a-z\d](?:[a-z\d-]*[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]*[a-z\d])?)+(?:\/[^\s<]*)?)/gi
+
+    return String(text).split(urlPattern).map((part, index) => {
+      if (!urlPattern.test(part)) return part
+
+      const punctuation = part.match(/[.,!?;:)\]}]+$/)?.[0] ?? ''
+      const url = punctuation ? part.slice(0, -punctuation.length) : part
+      const href = /^https?:\/\//i.test(url) ? url : `https://${url}`
+
+      return (
+        <span key={`${url}-${index}`}>
+          <a className="text-link" href={href} target="_blank" rel="noopener noreferrer">{url}</a>{punctuation}
+        </span>
+      )
+    })
+  }
+
   return (
     <article className="article">
       <div className="eyebrow">JAVA LESSON</div>
@@ -26,10 +46,10 @@ export default function Lesson() {
       {lesson.sections?.map((section) => (
         <section key={section.heading}>
           <h2>{section.heading}</h2>
-          <p>{section.text}</p>
+          <p>{identifyAnchorAndAddTag(section.text)}</p>
 
           {section?.code && (
-             <CodeBlock code={section.code} language="java" />
+            <CodeBlock code={section.code} language="java" />
           )}
         </section>
       ))}
