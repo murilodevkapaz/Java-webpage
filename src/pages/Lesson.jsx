@@ -49,17 +49,18 @@ export default function Lesson() {
       <div className="eyebrow">JAVA LESSON</div>
       <h1>{lesson.title}</h1>
       <p className="lead">{lesson.description}</p>
-      {lesson.sections?.map((section) => (
-        <section key={section.heading}>
-          <h2>{section.heading}</h2>
-          <p>{identifyAnchorAndAddTag(section.text)}</p>
+      {lesson.sections?.map((section, i) => (
+        <section key={section?.heading ?? i}>
+          {section?.heading && <h2>{section.heading}</h2>}
+
+          {section?.text && <p>{identifyAnchorAndAddTag(section.text)}</p>}
 
           {section?.image && (
             <img src={lessonImages[`../assets/images/${section.image.split(/[\\/]/).pop()}`]} alt={section.heading} />
           )}
 
           {section?.code && (
-            <CodeBlock code={section.code} language="java" />
+            <CodeBlock code={section.code} language={section?.language ?? "java"} />
           )}
         </section>
       ))}
