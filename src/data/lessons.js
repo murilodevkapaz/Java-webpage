@@ -1,5 +1,6 @@
 import { annotations } from "../pages/General/annotations.js";
 import { exceptions } from "../pages/General/custom-exceptions.js";
+import { equalsHashcode } from "../pages/General/equals-hashcode.js";
 
 // Edit this file to add, remove, or reorganize menus and submenus.
 // Each item with `children` becomes an expandable group in the sidebar.
@@ -41,6 +42,7 @@ export const navigation = [
     children: [
       { title: "Annotations", path: "/general/annotations" },
       { title: "Exceptions", path: "/general/exceptions" },
+      { title: "Equals and HashCode", path: "/general/equals-hashcode" },
     ],
   },
 ];
@@ -74,5 +76,7 @@ const lessonContent = {
 
 Object.assign(lessonContent, annotations);
 Object.assign(lessonContent, exceptions);
+Object.assign(lessonContent, equalsHashcode);
+
 
 export { lessonContent };
