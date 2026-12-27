@@ -24,8 +24,8 @@ export const navigation = [
   {
     title: "Flow Control",
     children: [
-      { title: "Conditionals", path: "/fluxo/condicionais" },
-      { title: "Loops", path: "/fluxo/lacos" },
+      { title: "Conditionals", path: "/flow/conditionals" },
+      { title: "Loops", path: "/flow/loops" },
     ],
   },
   {
