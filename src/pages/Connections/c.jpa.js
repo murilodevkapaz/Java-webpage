@@ -24,43 +24,56 @@ In simple terms, JPA allows developers to interact with a database using Java ob
 // src\\main\\resources\\META-INF\\persistence.xml     
 <?xml version="1.0" encoding="UTF-8"?>
 
+<!-- Declares the Jakarta Persistence configuration and its XML version. -->
 <persistence xmlns="https://jakarta.ee/xml/ns/persistence"
              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
              xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
              version="3.0">
 
+    <!-- A persistence unit defines the entity and database configuration for this application. -->
+    <!-- RESOURCE_LOCAL lets the application manage transactions directly. -->
     <persistence-unit name="ExemploJavaDB01PU"
                       transaction-type="RESOURCE_LOCAL">
 
+        <!-- Specifies Hibernate as the JPA implementation (provider). -->
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
 
+        <!-- Registers the Aluno entity so Hibernate can manage it. -->
         <class>modelJPA.Aluno</class>
 
+        <!-- Contains database connection and Hibernate behavior settings. -->
         <properties>
 
-            <!-- JDBC Connection -->
+            <!-- JDBC connection URL: Derby server, port, and database name. -->
             <property name="jakarta.persistence.jdbc.url"
                       value="jdbc:derby://localhost:1527/escola"/>
 
+            <!-- Database user name used for authentication. -->
             <property name="jakarta.persistence.jdbc.user"
                       value="APP"/>
 
+            <!-- Derby JDBC client driver used to connect to the database. -->
             <property name="jakarta.persistence.jdbc.driver"
                       value="org.apache.derby.client.ClientAutoloadedDriver"/>
 
+            <!-- Optional database password when authentication requires it. -->
             <!-- <property name="jakarta.persistence.jdbc.password"
                       value=""/> -->
 
-            <!-- Hibernate -->
+            <!-- Hibernate settings for SQL generation and schema management. -->
+            <!-- Selects the Derby-specific SQL dialect. -->
             <property name="hibernate.dialect"
                       value="org.hibernate.dialect.DerbyDialect"/>
 
+            <!-- Prints executed SQL statements to the console. -->
             <property name="hibernate.show_sql"
                       value="true"/>
 
+            <!-- Formats printed SQL statements to make them easier to read. -->
             <property name="hibernate.format_sql"
                       value="true"/>
 
+            <!-- Updates database tables automatically to match mapped entities. -->
             <property name="hibernate.hbm2ddl.auto"
                       value="update"/>
 
@@ -69,6 +82,7 @@ In simple terms, JPA allows developers to interact with a database using Java ob
     </persistence-unit>
 
 </persistence>
+
 
 // src\\main\\java\\com\\hibernateuse\\model\\Aluno.java
 
