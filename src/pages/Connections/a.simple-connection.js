@@ -7,8 +7,7 @@ export const simpleConnection  = {
         heading: "Explanation",
         text: `This example demonstrates a simple database connection in Java using JDBC. It connects to a Derby database, retrieves records from the ALUNO table, and displays them.`,
         code: `
-        package connection;
-
+package connection;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
