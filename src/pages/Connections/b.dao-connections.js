@@ -12,8 +12,7 @@ export const daoConnections  = {
         heading: "Custom Annotation",
         text: `In this example, we demonstrate how to implement the DAO pattern for managing database connections and performing CRUD operations on the Aluno entity.`,
         code: `
-        package connection;
-
+package connection;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
