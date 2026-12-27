@@ -2,6 +2,12 @@ import { Link, useLocation } from 'react-router-dom'
 import { lessonContent } from '../data/lessons.js'
 import CodeBlock from '../components/CodeBlock.jsx'
 
+const lessonImages = import.meta.glob('../assets/images/*', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+})
+
 export default function Lesson() {
   const location = useLocation()
   const key = location.pathname.replace(/^\//, '')
@@ -47,6 +53,10 @@ export default function Lesson() {
         <section key={section.heading}>
           <h2>{section.heading}</h2>
           <p>{identifyAnchorAndAddTag(section.text)}</p>
+
+          {section?.image && (
+            <img src={lessonImages[`../assets/images/${section.image.split(/[\\/]/).pop()}`]} alt={section.heading} />
+          )}
 
           {section?.code && (
             <CodeBlock code={section.code} language="java" />

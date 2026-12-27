@@ -4,6 +4,10 @@ import { equalsHashcode } from "../pages/General/equals-hashcode.js";
 import { functionalInterfaces } from "../pages/General/functional-interfaces.js";
 import { iterations } from "../pages/General/iterations.js";
 
+import { jdbc } from "../pages/Connections/jdbc.js"; 
+import { simpleConnection } from "../pages/Connections/a.simple-connection.js"; 
+import { daoConnections } from "../pages/Connections/b.dao-connections.js"; 
+
 // Edit this file to add, remove, or reorganize menus and submenus.
 // Each item with `children` becomes an expandable group in the sidebar.
 export const navigation = [
@@ -49,6 +53,15 @@ export const navigation = [
       { title: "Iterations", path: "/general/iterations" },
     ],
   },
+  {
+    title: "Database Connections",
+    
+    children: [
+      { title: "JDBC", path: "/connections/jdbc" },
+      { title: "Simple Connection", path: "/connections/a.simple-connection" },
+      { title: "DAO Connections", path: "/connections/b.dao-connections" }
+    ]
+  },
 ];
 
 // Example content. To create a lesson, add an entry with the same
@@ -83,6 +96,9 @@ Object.assign(lessonContent, exceptions);
 Object.assign(lessonContent, equalsHashcode);
 Object.assign(lessonContent, functionalInterfaces);
 Object.assign(lessonContent, iterations);
+Object.assign(lessonContent, jdbc);
+Object.assign(lessonContent, simpleConnection);
+Object.assign(lessonContent, daoConnections);
 
 
 export { lessonContent };
