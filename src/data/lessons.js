@@ -1,4 +1,5 @@
 import { annotations } from "../pages/General/annotations.js";
+import { exceptions } from "../pages/General/custom-exceptions.js";
 
 // Edit this file to add, remove, or reorganize menus and submenus.
 // Each item with `children` becomes an expandable group in the sidebar.
@@ -37,7 +38,10 @@ export const navigation = [
   },
   {
     title: "General",
-    children: [{ title: "Annotations", path: "/general/annotations" }],
+    children: [
+      { title: "Annotations", path: "/general/annotations" },
+      { title: "Exceptions", path: "/general/exceptions" },
+    ],
   },
 ];
 
@@ -69,5 +73,6 @@ const lessonContent = {
 };
 
 Object.assign(lessonContent, annotations);
+Object.assign(lessonContent, exceptions);
 
 export { lessonContent };
