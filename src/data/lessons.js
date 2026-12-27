@@ -9,6 +9,8 @@ import { simpleConnection } from "../pages/Connections/a.simple-connection.js";
 import { daoConnections } from "../pages/Connections/b.dao-connections.js"; 
 import { jpa } from "../pages/Connections/c.jpa.js"; 
 
+import { patterns } from "../pages/Patterns/patterns.js";
+
 // Edit this file to add, remove, or reorganize menus and submenus.
 // Each item with `children` becomes an expandable group in the sidebar.
 export const navigation = [
@@ -64,6 +66,12 @@ export const navigation = [
       { title: "JPA", path: "/connections/c.jpa" }
     ]
   },
+  {
+    title: "Patterns",
+    children: [
+      { title: "Patterns", path: "/patterns/patterns" },
+    ]
+  }
 ];
 
 // Example content. To create a lesson, add an entry with the same
@@ -102,6 +110,7 @@ Object.assign(lessonContent, jdbc);
 Object.assign(lessonContent, simpleConnection);
 Object.assign(lessonContent, daoConnections);
 Object.assign(lessonContent, jpa);
+Object.assign(lessonContent, patterns);
 
 
 export { lessonContent };

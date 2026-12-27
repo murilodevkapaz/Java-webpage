@@ -48,7 +48,7 @@ export default function Lesson() {
     <article className="article">
       <div className="eyebrow">JAVA LESSON</div>
       <h1>{lesson.title}</h1>
-      <p className="lead">{lesson.description}</p>
+      {lesson.description && <p className="lead">{lesson.description}</p>}
       {lesson.sections?.map((section, i) => (
         <section key={section?.heading ?? i}>
           {section?.heading && <h2>{section.heading}</h2>}
