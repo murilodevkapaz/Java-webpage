@@ -1,4 +1,4 @@
-export const jdbc = {
+export const jpa = {
   "connections/c.jpa": {
     title: "JPA",
     description: "Learn how to connect to a database using JPA in Java.",
