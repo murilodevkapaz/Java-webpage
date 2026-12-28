@@ -56,7 +56,7 @@ export default function Lesson() {
           {section?.text && <p>{identifyAnchorAndAddTag(section.text)}</p>}
 
           {section?.image && (
-            <img src={lessonImages[`../assets/images/${section.image.split(/[\\/]/).pop()}`]} alt={section.heading} />
+            <img className="lesson-image" src={lessonImages[`../assets/images/${section.image.split(/[\\/]/).pop()}`]} alt={section.heading} />
           )}
 
           {section?.code && (
