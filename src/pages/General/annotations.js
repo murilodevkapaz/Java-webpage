@@ -1,3 +1,14 @@
+// type Annotation = {
+//   title: string;
+//   description: string;
+//   sections: {
+//     heading: string;
+//     text: string;
+//     code?: string;
+//     image?: string;
+//   }[];
+// };
+
 export const annotations = {
   "general/annotations": {
     title: "Annotations",
