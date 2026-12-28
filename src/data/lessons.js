@@ -4,12 +4,13 @@ import { equalsHashcode } from "../pages/General/equals-hashcode.js";
 import { functionalInterfaces } from "../pages/General/functional-interfaces.js";
 import { iterations } from "../pages/General/iterations.js";
 
-import { jdbc } from "../pages/Connections/jdbc.js"; 
-import { simpleConnection } from "../pages/Connections/a.simple-connection.js"; 
-import { daoConnections } from "../pages/Connections/b.dao-connections.js"; 
-import { jpa } from "../pages/Connections/c.jpa.js"; 
+import { jdbc } from "../pages/Connections/jdbc.js";
+import { simpleConnection } from "../pages/Connections/a.simple-connection.js";
+import { daoConnections } from "../pages/Connections/b.dao-connections.js";
+import { jpa } from "../pages/Connections/c.jpa.js";
 
 import { patterns } from "../pages/Patterns/patterns.js";
+import { uml } from "../pages/Fundamentals/uml.js";
 
 // Edit this file to add, remove, or reorganize menus and submenus.
 // Each item with `children` becomes an expandable group in the sidebar.
@@ -30,6 +31,7 @@ export const navigation = [
       },
       { title: "Variables and types", path: "/fundamentals/variables" },
       { title: "Operators", path: "/fundamentals/operadores" },
+      { title: "UML", path: "/fundamentals/uml" },
     ],
   },
   {
@@ -52,26 +54,27 @@ export const navigation = [
       { title: "Annotations", path: "/general/annotations" },
       { title: "Exceptions", path: "/general/exceptions" },
       { title: "Equals and HashCode", path: "/general/equals-hashcode" },
-      { title: "Functional Interfaces", path: "/general/functional-interfaces" },
+      {
+        title: "Functional Interfaces",
+        path: "/general/functional-interfaces",
+      },
       { title: "Iterations", path: "/general/iterations" },
     ],
   },
   {
     title: "Database Connections",
-    
+
     children: [
       { title: "JDBC", path: "/connections/jdbc" },
       { title: "Simple Connection", path: "/connections/a.simple-connection" },
       { title: "DAO Connections", path: "/connections/b.dao-connections" },
-      { title: "JPA", path: "/connections/c.jpa" }
-    ]
+      { title: "JPA", path: "/connections/c.jpa" },
+    ],
   },
   {
     title: "Patterns",
-    children: [
-      { title: "Patterns", path: "/patterns/patterns" },
-    ]
-  }
+    children: [{ title: "Patterns", path: "/patterns/patterns" }],
+  },
 ];
 
 // Example content. To create a lesson, add an entry with the same
@@ -101,6 +104,7 @@ const lessonContent = {
   },
 };
 
+Object.assign(lessonContent, uml);
 Object.assign(lessonContent, annotations);
 Object.assign(lessonContent, exceptions);
 Object.assign(lessonContent, equalsHashcode);
@@ -111,6 +115,5 @@ Object.assign(lessonContent, simpleConnection);
 Object.assign(lessonContent, daoConnections);
 Object.assign(lessonContent, jpa);
 Object.assign(lessonContent, patterns);
-
 
 export { lessonContent };
