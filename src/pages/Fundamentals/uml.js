@@ -1,4 +1,3 @@
-
 export const uml = {
   "fundamentals/uml": {
     title: "UML - Unified Modeling Language",
@@ -22,6 +21,10 @@ Its main benefits include:
 - Visualizing system architecture and behavior.
 - Reducing development risks.
 - Facilitating documentation and maintenance.`,
+      },
+      {
+        heading: "UML Diagram link",
+        text: `You can find the official UML diagram specifications and examples at the <link>/uml</link>`,
       },
       {
         heading: "Main UML Diagram Types",

@@ -24,12 +24,16 @@ export default function Lesson() {
     )
   }
 
-  // Converts URLs in text into links.
-  // Example: "Visit https://example.com for more information." → <a href="https://example.com">https://example.com</a>
+  // Converts URLs and custom <link> tags in text into links.
+  // Example: "Visit https://example.com or <link>uml UML Diagram</link>."
   const identifyAnchorAndAddTag = (text) => {
+    const customLinkPattern = /<link>(.*?)<\/link>/gi
     const urlPattern = /(https?:\/\/[^\s<]+|(?:www\.)?[a-z\d](?:[a-z\d-]*[a-z\d])?(?:\.[a-z\d](?:[a-z\d-]*[a-z\d])?)+(?:\/[^\s<]*)?)/gi
 
-    return String(text).split(urlPattern).map((part, index) => {
+    const convertUrls = (value, baseIndex = 0) => String(value).split(urlPattern).map((part, index) => {
+      if (!part || !/^https?:\/\/|^(?:www\.)?[a-z\d]/i.test(part)) return part
+
+      urlPattern.lastIndex = 0
       if (!urlPattern.test(part)) return part
 
       const punctuation = part.match(/[.,!?;:)\]}]+$/)?.[0] ?? ''
@@ -37,9 +41,42 @@ export default function Lesson() {
       const href = /^https?:\/\//i.test(url) ? url : `https://${url}`
 
       return (
-        <span key={`${url}-${index}`}>
+        <span key={`url-${baseIndex}-${index}`}>
           <a className="text-link" href={href} target="_blank" rel="noopener noreferrer">{url}</a>{punctuation}
         </span>
+      )
+    })
+
+    return String(text).split(customLinkPattern).map((part, index) => {
+      if (index % 2 === 0) return convertUrls(part, index)
+
+      const pipeParts = part.split('|').map((item) => item.trim())
+      let to
+      let label
+
+      if (pipeParts.length === 2) {
+        const routeIndex = pipeParts.findIndex((item) => item.startsWith('/'))
+        if (routeIndex !== -1) {
+          to = pipeParts[routeIndex]
+          label = pipeParts[routeIndex === 0 ? 1 : 0]
+        } else {
+          to = `/${pipeParts[0].replace(/^\//, '')}`
+          label = pipeParts[1]
+        }
+      } else {
+        const match = part.trim().match(/^(\/[^\s]+|[^\s]+)(?:\s+(.+))?$/)
+        if (match) {
+          to = match[1].startsWith('/') ? match[1] : `/${match[1]}`
+          label = match[2] ?? match[1]
+        }
+      }
+
+      if (!to) return part
+
+      return (
+        <Link key={`lesson-link-${index}`} className="text-link" to={to}>
+          {label}
+        </Link>
       )
     })
   }

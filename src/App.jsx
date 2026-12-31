@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom'
 import Sidebar from './components/Sidebar.jsx'
 import Home from './pages/Home.jsx'
 import Lesson from './pages/Lesson.jsx'
+import UMLDiagram from './pages/UMLDiagram.jsx'
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -18,6 +19,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="*" element={<Lesson />} />
+          <Route path="/uml" element={<UMLDiagram />} />
         </Routes>
         <footer className="page-footer">Made to follow your Java learning journey.</footer>
       </main>
