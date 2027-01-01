@@ -19,7 +19,7 @@ export default function UMLCanvas({
 }) {
   const svgRef = useRef(null)
   const stateRef = useRef({
-    dragging: null,   // { id, startMouseX, startMouseY, startNodeX, startNodeY }
+    dragging: null,
     panning: false,
     panStartX: 0,
     panStartY: 0,
@@ -29,7 +29,6 @@ export default function UMLCanvas({
     tool: tool,
   })
 
-  // Keep stateRef in sync every render — no stale closures possible
   stateRef.current.pan   = pan
   stateRef.current.zoom  = zoom
   stateRef.current.nodes = nodes
@@ -46,37 +45,25 @@ export default function UMLCanvas({
     }
   }, [])
 
-  // Single global mousemove + mouseup, registered once, reads from stateRef
   useEffect(() => {
     const onMouseMove = (e) => {
       const s = stateRef.current
-
       if (s.panning) {
-        setPan({
-          x: e.clientX - s.panStartX,
-          y: e.clientY - s.panStartY,
-        })
+        setPan({ x: e.clientX - s.panStartX, y: e.clientY - s.panStartY })
         return
       }
-
       if (s.dragging) {
         const pt = getSVGPoint(e.clientX, e.clientY)
         const dx = pt.x - s.dragging.startMouseX
         const dy = pt.y - s.dragging.startMouseY
-        onNodeMove(
-          s.dragging.id,
-          s.dragging.startNodeX + dx,
-          s.dragging.startNodeY + dy,
-        )
+        onNodeMove(s.dragging.id, s.dragging.startNodeX + dx, s.dragging.startNodeY + dy)
         return
       }
     }
-
     const onMouseUp = () => {
       stateRef.current.dragging = null
       stateRef.current.panning  = false
     }
-
     window.addEventListener('mousemove', onMouseMove)
     window.addEventListener('mouseup',   onMouseUp)
     return () => {
@@ -84,7 +71,7 @@ export default function UMLCanvas({
       window.removeEventListener('mouseup',   onMouseUp)
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []) // ← intentionally empty: we never want to re-register
+  }, [])
 
   const handleNodeMouseDown = useCallback((e, node) => {
     if (stateRef.current.tool !== 'select') return
@@ -92,11 +79,11 @@ export default function UMLCanvas({
     e.preventDefault()
     const pt = getSVGPoint(e.clientX, e.clientY)
     stateRef.current.dragging = {
-      id:           node.id,
-      startMouseX:  pt.x,
-      startMouseY:  pt.y,
-      startNodeX:   node.x,
-      startNodeY:   node.y,
+      id:          node.id,
+      startMouseX: pt.x,
+      startMouseY: pt.y,
+      startNodeX:  node.x,
+      startNodeY:  node.y,
     }
   }, [getSVGPoint])
 
@@ -146,15 +133,10 @@ export default function UMLCanvas({
       className={`uml-canvas ${tool === 'pan' ? 'uml-canvas--pan' : ''} ${connectingFrom ? 'uml-canvas--connecting' : ''}`}
       onMouseDown={handleCanvasMouseDown}
       onMouseMove={(e) => {
-        if (connectingFrom) {
-          setMousePos(getSVGPoint(e.clientX, e.clientY))
-        }
+        if (connectingFrom) setMousePos(getSVGPoint(e.clientX, e.clientY))
       }}
       onClick={(e) => {
-        if (
-          e.target === svgRef.current ||
-          e.target.classList.contains('uml-canvas-bg')
-        ) {
+        if (e.target === svgRef.current || e.target.classList.contains('uml-canvas-bg')) {
           onCanvasClick()
         }
       }}
@@ -184,6 +166,7 @@ export default function UMLCanvas({
           />
         </pattern>
 
+        {/* Arrowhead markers — only for end-of-line tips */}
         <marker id="arrow-inheritance" markerWidth="12" markerHeight="12" refX="10" refY="5" orient="auto">
           <polygon points="0 0, 10 5, 0 10" fill="none" stroke="var(--uml-line)" strokeWidth="1.5" />
         </marker>
@@ -196,12 +179,7 @@ export default function UMLCanvas({
         <marker id="arrow-dependency" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
           <path d="M 0 0 L 9 5 L 0 10" fill="none" stroke="var(--uml-line)" strokeWidth="1.5" />
         </marker>
-        <marker id="arrow-aggregation" markerWidth="14" markerHeight="10" refX="13" refY="5" orient="auto">
-          <polygon points="0 5, 6 0, 12 5, 6 10" stroke="var(--uml-line)" strokeWidth="1.5" />
-        </marker>
-        <marker id="arrow-composition" markerWidth="14" markerHeight="10" refX="13" refY="5" orient="auto">
-          <polygon points="0 5, 6 0, 12 5, 6 10" fill="var(--uml-line)" stroke="var(--uml-line)" strokeWidth="1.5" />
-        </marker>
+        {/* No diamond markers — diamonds are drawn directly in UMLConnection */}
       </defs>
 
       <rect className="uml-canvas-bg" width="100%" height="100%" fill="url(#grid-major)" />

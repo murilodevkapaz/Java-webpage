@@ -285,7 +285,9 @@ public class Main {
       `,
       },
       {
-        code: `// src\\main\\resources\\META-INF\\persistence.xml     
+        heading: "persistence.xml",
+        code: `<!-- src\\main\\resources\\META-INF\\persistence.xml  -->  
+        
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!-- Declares the Jakarta Persistence configuration and its XML version. -->
@@ -347,6 +349,44 @@ public class Main {
 
 </persistence>
 `,
+        language: "xml",
+      },
+      {
+        heading: "pom.xml",
+        code: `<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.hibernateuse</groupId>
+    <artifactId>jpahibernate</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+
+        <!-- Hibernate ORM -->
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>6.0.0.Final</version>
+        </dependency>
+
+        <!-- Apache Derby Client -->
+        <dependency>
+            <groupId>org.apache.derby</groupId>
+            <artifactId>derbyclient</artifactId>
+            <version>10.16.1.1</version>
+        </dependency>
+
+    </dependencies>
+
+</project>`,
         language: "xml",
       },
     ],

@@ -8,6 +8,7 @@ import { jdbc } from "../pages/Connections/jdbc.js";
 import { simpleConnection } from "../pages/Connections/a.simple-connection.js";
 import { daoConnections } from "../pages/Connections/b.dao-connections.js";
 import { jpa } from "../pages/Connections/c.jpa.js";
+import { springBoot } from "../pages/Connections/d.springboot.js";
 
 import { patterns } from "../pages/Patterns/patterns.js";
 import { uml } from "../pages/Fundamentals/uml.js";
@@ -66,9 +67,10 @@ export const navigation = [
 
     children: [
       { title: "JDBC", path: "/connections/jdbc" },
-      { title: "Simple Connection", path: "/connections/a.simple-connection" },
+      { title: "Simple JDBC Connection", path: "/connections/a.simple-connection" },
       { title: "DAO Connections", path: "/connections/b.dao-connections" },
       { title: "JPA", path: "/connections/c.jpa" },
+      { title: "Spring Boot", path: "/connections/d.springboot" },
     ],
   },
   {
@@ -114,6 +116,7 @@ Object.assign(lessonContent, jdbc);
 Object.assign(lessonContent, simpleConnection);
 Object.assign(lessonContent, daoConnections);
 Object.assign(lessonContent, jpa);
+Object.assign(lessonContent, springBoot);
 Object.assign(lessonContent, patterns);
 
 export { lessonContent };

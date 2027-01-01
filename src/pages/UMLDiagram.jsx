@@ -81,7 +81,7 @@ export default function UMLDiagram() {
             id: 'node-driver',
             type: 'class',
             x: 818,
-            y: 520,
+            y: 569,
             name: 'Driver',
             fields: ['- name: String', '- license: String'],
             methods: ['+ drive(v: Vehicle): void', '+ getInfo(): String'],
