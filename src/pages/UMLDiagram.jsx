@@ -13,8 +13,8 @@ export default function UMLDiagram() {
         {
             id: 'node-vehicle',
             type: 'abstract',
-            x: 320,
-            y: 40,
+            x: 819,
+            y: 331,
             name: 'Vehicle',
             fields: ['- id: String', '- speed: double'],
             methods: ['+ move(): void', '+ stop(): void', '+ getInfo(): String'],
@@ -22,8 +22,8 @@ export default function UMLDiagram() {
         {
             id: 'node-motorized',
             type: 'interface',
-            x: 620,
-            y: 40,
+            x: 121,
+            y: 9,
             name: 'Motorized',
             fields: [],
             methods: ['+ startEngine(): void', '+ stopEngine(): void'],
@@ -31,8 +31,8 @@ export default function UMLDiagram() {
         {
             id: 'node-electric',
             type: 'interface',
-            x: 820,
-            y: 40,
+            x: 357,
+            y: 9,
             name: 'Electric',
             fields: [],
             methods: ['+ charge(): void', '+ getBatteryLevel(): int'],
@@ -42,8 +42,8 @@ export default function UMLDiagram() {
         {
             id: 'node-car',
             type: 'class',
-            x: 100,
-            y: 240,
+            x: 126,
+            y: 313,
             name: 'Car',
             fields: ['- brand: String', '- doors: int'],
             methods: ['+ move(): void', '+ startEngine(): void', '+ stopEngine(): void'],
@@ -51,8 +51,8 @@ export default function UMLDiagram() {
         {
             id: 'node-truck',
             type: 'class',
-            x: 340,
-            y: 240,
+            x: 481,
+            y: 520,
             name: 'Truck',
             fields: ['- payload: double'],
             methods: ['+ move(): void', '+ startEngine(): void', '+ stopEngine(): void', '+ loadCargo(): void'],
@@ -60,8 +60,8 @@ export default function UMLDiagram() {
         {
             id: 'node-tesla',
             type: 'class',
-            x: 620,
-            y: 240,
+            x: 569,
+            y: 176,
             name: 'TeslaCar',
             fields: ['- batteryKwh: int', '- autopilot: boolean'],
             methods: ['+ move(): void', '+ charge(): void', '+ getBatteryLevel(): int', '+ startEngine(): void', '+ stopEngine(): void'],
@@ -71,8 +71,8 @@ export default function UMLDiagram() {
         {
             id: 'node-engine',
             type: 'class',
-            x: 100,
-            y: 460,
+            x: 126,
+            y: 520,
             name: 'Engine',
             fields: ['- horsepower: int', '- type: String'],
             methods: ['+ start(): void', '+ stop(): void'],
@@ -80,8 +80,8 @@ export default function UMLDiagram() {
         {
             id: 'node-driver',
             type: 'class',
-            x: 340,
-            y: 460,
+            x: 818,
+            y: 520,
             name: 'Driver',
             fields: ['- name: String', '- license: String'],
             methods: ['+ drive(v: Vehicle): void', '+ getInfo(): String'],
@@ -89,8 +89,8 @@ export default function UMLDiagram() {
         {
             id: 'node-gps',
             type: 'class',
-            x: 620,
-            y: 460,
+            x: 569,
+            y: 9,
             name: 'GPSModule',
             fields: ['- latitude: double', '- longitude: double'],
             methods: ['+ getLocation(): String', '+ navigate(): void'],
@@ -100,8 +100,8 @@ export default function UMLDiagram() {
         {
             id: 'node-status',
             type: 'enum',
-            x: 860,
-            y: 280,
+            x: 814,
+            y: 153,
             name: 'VehicleStatus',
             fields: ['PARKED', 'MOVING', 'CHARGING', 'MAINTENANCE'],
             methods: [],
@@ -173,6 +173,7 @@ export default function UMLDiagram() {
 
     // ── Move: receives absolute x, y from canvas drag ──────────
     const moveNode = useCallback((id, x, y) => {
+        console.log(`Moving node ${id} to x: ${x}, y: ${y}`)
         setNodes((prev) =>
             prev.map((n) => (n.id === id ? { ...n, x, y } : n))
         )
@@ -248,7 +249,7 @@ export default function UMLDiagram() {
     }, [selectedId, deleteSelected])
 
     return (
-        <div className="uml-page" style={{ width: '100%' }}>
+        <div className="uml-page" style={{ width: '100%', height: '100vh', position: 'absolute', top: 0 }}>
             <div className="uml-header">
                 <h1 className="uml-title">UML Diagram Builder</h1>
                 <p className="uml-subtitle">

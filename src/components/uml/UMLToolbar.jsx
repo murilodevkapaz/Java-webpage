@@ -3,10 +3,10 @@
 const CONNECTION_TYPES = [
   { value: 'inheritance', label: 'Inheritance', icon: '△', desc: 'extends' },
   { value: 'implementation', label: 'Implementation', icon: '△╌', desc: 'implements' },
-  { value: 'association', label: 'Association', icon: '→', desc: 'uses' },
+  { value: 'association', label: 'Association (uses)', icon: '→', desc: 'uses' },
   { value: 'dependency', label: 'Dependency', icon: '╌→', desc: 'depends on' },
-  { value: 'aggregation', label: 'Aggregation', icon: '◇→', desc: 'has a' },
-  { value: 'composition', label: 'Composition', icon: '◆→', desc: 'contains' },
+  { value: 'aggregation', label: 'Aggregation (has a)', icon: '◇→', desc: 'has a' },
+  { value: 'composition', label: 'Composition (contains)', icon: '◆→', desc: 'contains' },
 ]
 
 export default function UMLToolbar({

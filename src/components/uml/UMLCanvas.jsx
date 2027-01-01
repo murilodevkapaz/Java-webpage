@@ -197,7 +197,7 @@ export default function UMLCanvas({
           <path d="M 0 0 L 9 5 L 0 10" fill="none" stroke="var(--uml-line)" strokeWidth="1.5" />
         </marker>
         <marker id="arrow-aggregation" markerWidth="14" markerHeight="10" refX="13" refY="5" orient="auto">
-          <polygon points="0 5, 6 0, 12 5, 6 10" fill="white" stroke="var(--uml-line)" strokeWidth="1.5" />
+          <polygon points="0 5, 6 0, 12 5, 6 10" stroke="var(--uml-line)" strokeWidth="1.5" />
         </marker>
         <marker id="arrow-composition" markerWidth="14" markerHeight="10" refX="13" refY="5" orient="auto">
           <polygon points="0 5, 6 0, 12 5, 6 10" fill="var(--uml-line)" stroke="var(--uml-line)" strokeWidth="1.5" />
