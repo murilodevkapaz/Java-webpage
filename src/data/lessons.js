@@ -1,6 +1,7 @@
 import { annotations } from "../pages/General/annotations.js";
 import { exceptions } from "../pages/General/custom-exceptions.js";
 import { equalsHashcode } from "../pages/General/equals-hashcode.js";
+import { attributesOperationsMsnState } from "../pages/Fundamentals/attr-operations-msn-state.js";
 import { functionalInterfaces } from "../pages/General/functional-interfaces.js";
 import { iterations } from "../pages/General/iterations.js";
 
@@ -33,6 +34,7 @@ export const navigation = [
       { title: "Variables and types", path: "/fundamentals/variables" },
       { title: "Operators", path: "/fundamentals/operadores" },
       { title: "UML", path: "/fundamentals/uml" },
+      { title: "Attributes, Operations, and State", path: "/fundamentals/attr-operations-msn-state" },
     ],
   },
   {
@@ -107,6 +109,7 @@ const lessonContent = {
 };
 
 Object.assign(lessonContent, uml);
+Object.assign(lessonContent, attributesOperationsMsnState);
 Object.assign(lessonContent, annotations);
 Object.assign(lessonContent, exceptions);
 Object.assign(lessonContent, equalsHashcode);
