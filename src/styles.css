@@ -441,7 +441,20 @@ code { padding: 2px 5px; border-radius: 4px; color: #ff79c6; background: #252632
   border-radius: 6px;
   padding: 6px 8px;
   font-family: monospace;
+      margin: 0;
+    }
+
+.uml-ul-symbols {
+
+  list-style: none;
+  padding: 0;
   margin: 0;
+}
+.uml-ul-symbols li {
+  text-indent: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.4;
 }
 
 /* ── Responsive ──────────────────────────────────────────── */
