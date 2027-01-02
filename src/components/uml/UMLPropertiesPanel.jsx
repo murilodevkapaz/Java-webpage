@@ -154,6 +154,7 @@ export default function UMLPropertiesPanel({
           <li>+ public</li>
           <li>- private</li>
           <li># protected</li>
+          <li>~ package (default)</li>
         </ul>
       </div>
 
